@@ -182,7 +182,7 @@ function script.update(dt)
 end
 
 ---------------------------------------------------------------------------------------------------
--- Setup menu items with readable names (setup.ini CUSTOM_SCRIPT_ITEM_1..12). Each item stores the
+-- Setup menu items with readable names (setup.ini CUSTOM_SCRIPT_ITEM_1..14). Each item stores the
 -- number of the chosen line of its .lut. The script sends the difference from the standard value,
 -- and ctrl_*.ini adds the standard value back, so 0 (no script, no item) is always the standard car.
 local G = 9.80665
@@ -193,6 +193,7 @@ local BAR_REAR = { 6820, 8470, 9100, 10400, 15230, 20860, 21570 } -- N/m, scaled
 -- toe-in per wheel in mm on a 17" rim (431.8 mm); minus = toe-out
 local TOE_FRONT = { -3, -2.8, -2.6, -2.4, -2.2, -2, -1.8, -1.6, -1.4, -1.2, -1, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3 }
 local TOE_REAR = { -1, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4 }
+local REBOUND = { 0, 1, 2, 3 } -- front Koni knob, 1 click = half a turn, forces are in ctrl_damp_*.ini
 local MENU = { -- setup ID, table, standard value, slider units per table unit
     { "SPRING_LF", FRONT_SPRING, 8, G }, { "SPRING_RF", FRONT_SPRING, 8, G },
     { "HEIGHT_LF", HEIGHT, 0, 9.75 }, { "HEIGHT_RF", HEIGHT, 0, 9.75 },
@@ -200,6 +201,7 @@ local MENU = { -- setup ID, table, standard value, slider units per table unit
     { "BAR_FRONT", BAR_FRONT, 42830, 1 }, { "BAR_REAR", BAR_REAR, 21570, 1 },
     { "TOE_LF", TOE_FRONT, -0.6, -26.651 }, { "TOE_RF", TOE_FRONT, -0.6, -26.651 },
     { "TOE_LR", TOE_REAR, 0.9, -114.007 }, { "TOE_RR", TOE_REAR, 0.9, -114.007 },
+    { "REBOUND_LF", REBOUND, 0, 1 }, { "REBOUND_RF", REBOUND, 0, 1 },
 }
 local FRONT_PRELOAD = 403.3 -- front spring compression at height 0 with 8 kg/mm, height slider units
 
