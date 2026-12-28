@@ -197,7 +197,7 @@ local MENU = { -- setup ID, table, standard value, slider units per table unit
     { "SPRING_LF", FRONT_SPRING, 8, G }, { "SPRING_RF", FRONT_SPRING, 8, G },
     { "HEIGHT_LF", HEIGHT, 0, 9.75 }, { "HEIGHT_RF", HEIGHT, 0, 9.75 },
     { "HEIGHT_LR", HEIGHT, 0, 6.75 }, { "HEIGHT_RR", HEIGHT, 0, 6.75 },
-    { "BAR_FRONT", BAR_FRONT, 19500, 1 }, { "BAR_REAR", BAR_REAR, 9100, 1 },
+    { "BAR_FRONT", BAR_FRONT, 42830, 1 }, { "BAR_REAR", BAR_REAR, 21570, 1 },
     { "TOE_LF", TOE_FRONT, -0.6, -26.651 }, { "TOE_RF", TOE_FRONT, -0.6, -26.651 },
     { "TOE_LR", TOE_REAR, 0.9, -114.007 }, { "TOE_RR", TOE_REAR, 0.9, -114.007 },
 }
