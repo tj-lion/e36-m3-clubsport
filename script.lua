@@ -180,3 +180,34 @@ function script.update(dt)
     updateGearLock()
     rackUpdate(dt)
 end
+
+---------------------------------------------------------------------------------------------------
+-- Setup menu items with readable names (setup.ini CUSTOM_SCRIPT_ITEM_1..8). Each item stores the
+-- number of the chosen line of its .lut. The script sends the difference from the standard value,
+-- and ctrl_*.ini adds the standard value back, so 0 (no script, no item) is always the standard car.
+local G = 9.80665
+local FRONT_SPRING = { 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0 } -- kg/mm
+local HEIGHT = { -20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 } -- mm
+local BAR_FRONT = { 17860, 19500, 31840, 36920, 42830, 56440 } -- N/m, scaled by diameter^4 from 23 mm = 19500
+local BAR_REAR = { 6820, 8470, 9100, 10400, 15230, 20860, 21570 } -- N/m, scaled by diameter^4 from 20 mm = 10400
+local MENU = { -- setup ID, table, standard value, slider units per table unit
+    { "SPRING_LF", FRONT_SPRING, 8, G }, { "SPRING_RF", FRONT_SPRING, 8, G },
+    { "HEIGHT_LF", HEIGHT, 0, 9.75 }, { "HEIGHT_RF", HEIGHT, 0, 9.75 },
+    { "HEIGHT_LR", HEIGHT, 0, 6.75 }, { "HEIGHT_RR", HEIGHT, 0, 6.75 },
+    { "BAR_FRONT", BAR_FRONT, 19500, 1 }, { "BAR_REAR", BAR_REAR, 9100, 1 },
+}
+
+local function updateMenu()
+    for i, item in ipairs(MENU) do
+        local ok, index = pcall(function() return toNumber(ac.getScriptSetupValue(item[1])) end)
+        local value = ok and index and item[2][math.floor(index + 0.5) + 1] or item[3]
+        data.controllerInputs[i - 1] = (value - item[3]) * item[4]
+        ac.debug("setup " .. item[1], value)
+    end
+end
+
+local menuUpdate = script.update
+function script.update(dt)
+    updateMenu()
+    menuUpdate(dt)
+end
